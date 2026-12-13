@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "7df94df720159ca1a240405106ceec9cb30fd5583f8dc53dbc691b890cf15f16",
-      "source": {
-        "revision": "d299d6c2e251ef950470b48d42213a5f5edeeca1",
-        "path": "README.md",
-        "sha256": "be4771ef5cea2df1f7912740407305bf2a3e8b56af5dace36c350a1661f3013e",
-        "authors": [
-          "Yubo Ding"
-        ],
-        "locator": "Section Thirteen, Question One, page forty-one. The recurrence is in Remark One on page thirteen.",
-        "prior_credit": "Yubo Ding introduced the recurrence, reported factor counts for a finite prefix, and posed the quadratic lower bound as an open problem."
-      },
       "reading": {
         "en": {
           "statement": "Prove that the factor complexity of the binary sequence $b$ specified below satisfies $p_b(n)=\\Omega(n^2)$. More explicitly, prove the following inequality with a positive real constant and a common threshold.\n\n$$\n\\exists c>0\\ \\exists N\\in\\mathbb{Z}_{\\ge 0}\\ \n\\forall n\\in\\mathbb{Z}_{\\ge 0},\\qquad n\\ge N\\ \\Longrightarrow\\ p_b(n)\\ge c n^2.\n$$\n\nThis lower bound implies that the sequence is nonautomatic in every integer base at least two.",
@@ -35,7 +23,43 @@
           "title": "Ding 的纯嵌套二元序列的因子复杂度二次下界",
           "value": "二次下界将证明这个具有同层反馈的二元序列在每个至少为二的整数进制下都不是自动序列。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The recurrence starts at argument one. Its even branch may look up index zero and its odd branch can use the immediately preceding even index. The zero-length factor is the empty word, and the eventual threshold may be increased to exclude length zero.",
+        "correspondence": {
+          "conclusion": "One positive real coefficient and one natural threshold work for every length at least that threshold, with the coefficient times the squared length bounded above by the factor count.",
+          "correspondence": "The two recurrences and starting bits specify a unique word. Counting the attained words by subtype cardinality gives the same function that appears in the source lower bound.",
+          "definitions": "Remark One fixes the binary word. Definition Two counts its distinct contiguous factors. The Lean target represents each length by a finite index type and each factor by a binary word realized at a nonnegative start.",
+          "hypotheses": "The target requires the seeds zero and one, the complemented even rule, and the odd copying rule, with both rules quantified over every positive argument.",
+          "reviewer": "site-review-wq3HoFBUGSuoFKfQDzG5tChLNHjvRjxwQTFqkqRlLgc",
+          "scope": "The proof obligation is Question One’s quantitative lower bound. Nonautomaticity in every integer base of at least two is its stated consequence by the linear factor-complexity bound for automatic words.",
+          "source_statement": "Yubo Ding’s first question in Section Thirteen asks for an eventual quadratic lower bound on the factor complexity of the minimal same-level purely nested sequence of Remark One."
+        },
+        "dependencies": "The formal target imports Mathlib for natural and real arithmetic, finite indices and cardinality. Remark One and Definition Two supply the source definitions, and the automatic-word complexity bound explains the consequence mentioned in the paper.",
+        "domains": "Sequence indices, factor lengths and factor starts are nonnegative integers. The symbols are the two binary digits. The positive coefficient and the comparison with the cast factor count lie in the real numbers.",
+        "evidence": {
+          "audit_sha256": "f20211cc81cb382253fc864373aa586d8e5e86dee11d6ab3968f84e9a0bd3b14",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3498c0b4a01ee5d8dddfae7b9e9cb07b678ecf2017579473ac5443683f549b94"
+        },
+        "nonvacuity": "For each position beyond the seeds, the argument bit and the possible lookup positions have all been determined earlier. Recursion on positions establishes existence and induction yields uniqueness.",
+        "preparer": "site-publication-d299d6c2e251ef950470b48d42213a5f5edeeca1",
+        "reviewer": "site-review-wq3HoFBUGSuoFKfQDzG5tChLNHjvRjxwQTFqkqRlLgc",
+        "source_sha256": "be4771ef5cea2df1f7912740407305bf2a3e8b56af5dace36c350a1661f3013e",
+        "target_digest": "7df94df720159ca1a240405106ceec9cb30fd5583f8dc53dbc691b890cf15f16"
+      },
+      "source": {
+        "authors": [
+          "Yubo Ding"
+        ],
+        "locator": "Section Thirteen, Question One, page forty-one. The recurrence is in Remark One on page thirteen.",
+        "path": "README.md",
+        "prior_credit": "Yubo Ding introduced the recurrence, reported factor counts for a finite prefix, and posed the quadratic lower bound as an open problem.",
+        "revision": "d299d6c2e251ef950470b48d42213a5f5edeeca1",
+        "sha256": "be4771ef5cea2df1f7912740407305bf2a3e8b56af5dace36c350a1661f3013e"
+      },
+      "state": "ready",
+      "target_digest": "7df94df720159ca1a240405106ceec9cb30fd5583f8dc53dbc691b890cf15f16"
     }
   }
 }

@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The seed terms at zero and one are fixed directly. Every position beyond them falls under exactly one parity branch at a positive argument.",
+      "clause": "binary-sequence-and-seeds",
+      "conclusion": "Under both seeds and both recurrence branches, the universally quantified function is the specific word named by Ding. The seeds are assumptions of the growth claim.",
+      "definitions": "Natural numbers represent the nonnegative integers. The two elements of Fin two have natural values zero and one, giving the literal alphabet in the paper.",
+      "dependencies": "This clause uses the two initial values and binary alphabet of Remark One on page thirteen, along with the paper’s convention that indexing starts at zero.",
+      "hypotheses": "The first two implications require the value at zero to be zero and the value at one to be one, as in Remark One.",
+      "nonvacuity": "Starting with the two seeds, recursion on the output position fills every later bit using strictly earlier positions. The same ordering gives uniqueness by induction.",
+      "quantifiers": "The outer universal quantifier ranges over all total functions from nonnegative indices to the two-element alphabet. The two seed equalities restrict each function before the recurrence and growth claim.",
+      "scope_and_credit": "Yubo Ding specifies this word in Remark One and chooses it for Question One. The seed clause represents that word inside the growth proposition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At argument one, the inner lookup is at zero because the seed at one is one. At every permitted argument the lookup lies from twice the argument minus two to twice the argument minus one.",
+      "clause": "even-recurrence",
+      "conclusion": "The first conjunct requires the even term to be one minus the bit at the stated nested index. It retains the subtraction order from Remark One.",
+      "definitions": "The bit value of the nested lookup lies between zero and one, so natural subtraction from one gives its ordinary binary complement. The value map on Fin two is injective.",
+      "dependencies": "Remark One on page thirteen gives this complemented branch and the same positive argument range. Question One repeats the branch on page forty-one.",
+      "hypotheses": "The nested input is twice the argument minus one minus its bit. The bit bound and the positive guard make both natural subtractions exact.",
+      "nonvacuity": "The argument and either possible lookup index are strictly below the even position being defined. Thus the branch can produce the next bit by recursion.",
+      "quantifiers": "For each natural argument at least one, the even equality is the first conjunct of the common recurrence premise. The guard covers every even output index of at least two.",
+      "scope_and_credit": "The parity branch and its bit complement are part of the definition supplied by Yubo Ding. They fix the sequence whose asymptotic factor count is at issue.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At argument one the lookup is at one. If the argument bit is zero, the lookup uses the previous even position, which has already been defined.",
+      "clause": "odd-recurrence",
+      "conclusion": "The second conjunct fixes the odd term to the bit at the stated nested index, with neither an extra unit shift nor a complement.",
+      "definitions": "This branch copies a bit at twice the argument minus its bit. The Lean equality is directly between elements of the binary alphabet.",
+      "dependencies": "Remark One on page thirteen states the copying branch with the same positive argument range. Question One repeats this rule on page forty-one.",
+      "hypotheses": "The positive guard and the bit bound ensure that the natural subtraction in the lookup index agrees with subtraction on nonnegative integers.",
+      "nonvacuity": "The argument and both candidate lookup positions are strictly earlier than the odd output position. Together with the even rule this gives one infinite word.",
+      "quantifiers": "For each natural argument at least one, the odd equality is the second conjunct of the common recurrence premise. Its output indices start at three.",
+      "scope_and_credit": "Yubo Ding’s second branch completes the definition of the binary word. The equality is a hypothesis for the quadratic factor-growth assertion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Length zero gives exactly one empty word, with a witness at start zero. Every positive length has an occurrence beginning at zero, and there are at most two to the power of the length distinct words.",
+      "clause": "contiguous-factor-count",
+      "conclusion": "Nat.card counts the words in the subtype, identifying a block across multiple occurrences. Casting the finite count to the reals gives the quantity used in the bound.",
+      "definitions": "A function on Fin n with values in Fin two is a binary word of length n. Membership in the subtype means that each bit agrees with the corresponding bit of the indexed sequence.",
+      "dependencies": "Definition Two on pages four and five defines factor complexity by the cardinality of the contiguous factor set over a finite alphabet.",
+      "hypotheses": "The sequence is total on natural numbers. The start ranges over that entire domain and the block uses consecutive positions beginning at that start.",
+      "nonvacuity": "The finite type of all binary words contains the subtype, and each length has a factor given by the initial block. The cardinal therefore measures an actual nonempty finite set.",
+      "quantifiers": "For each length, a word is counted exactly when some nonnegative start works for every position from zero through one less than the length.",
+      "scope_and_credit": "The frozen excerpt expands Yubo Ding’s factor-complexity notation for this word. The resulting count uses the distinct factors over the full infinite sequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Allowing a zero threshold is consistent with the eventual estimate. Any valid threshold can be raised to one without weakening the bound for the remaining lengths.",
+      "clause": "eventual-quadratic-lower-bound",
+      "conclusion": "The formula asserts exactly an eventual quadratic lower bound for the factor count. The consequence for automaticity follows in the paper from the linear upper bound for automatic words.",
+      "definitions": "The factor count is cast to the reals. The power is the square of the real image of the length, and the factor count is on the greater side of the comparison.",
+      "dependencies": "Question One on page forty-one asks for this lower bound. The finite-prefix calculations in Remark One motivate the question, and Cobham and Pansiot are cited for its automaticity consequence.",
+      "hypotheses": "The conclusion is conditional on the two seeds and the even and odd recurrences for the universally quantified binary word. No experimentally measured count is assumed.",
+      "nonvacuity": "Strict positivity prevents a trivial zero coefficient. Existence and uniqueness of the recurrence word ensure that the hypotheses select an actual sequence.",
+      "quantifiers": "A positive real constant and a single natural threshold are chosen before quantifying over lengths. The lower bound holds for every natural length at or above that threshold.",
+      "scope_and_credit": "Yubo Ding poses this as an open question. The requested proof obligation is the quantitative lower bound, with nonautomaticity described as its consequence.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3498c0b4a01ee5d8dddfae7b9e9cb07b678ecf2017579473ac5443683f549b94",
+  "repository": "lean4human/L4H-20261213-082358-A522-DingPurelyNestedBinaryQuadraticFactorComplexity",
+  "reviewer_operation": "site-review-wq3HoFBUGSuoFKfQDzG5tChLNHjvRjxwQTFqkqRlLgc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The source fixes the binary word by its alphabet, its two seeds and its even and odd recurrence branches. Definition Two identifies the factor count with the number of distinct contiguous words. The source’s first question asks for a quadratic lower bound, which the frozen target expresses with one positive real constant and one eventual threshold for all lengths. The nonautomaticity sentence states the consequence of that bound in the source and in the frozen reading. The five anchored clauses cover all hypotheses, objects, and the requested conclusion.",
+  "source_digest": "be4771ef5cea2df1f7912740407305bf2a3e8b56af5dace36c350a1661f3013e",
+  "target_id": "proposition"
+}
