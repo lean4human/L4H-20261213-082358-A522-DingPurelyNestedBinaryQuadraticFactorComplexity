@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $b:\\mathbb{Z}_{\\ge 0}\\to\\{0,1\\}$ be the sequence of Remark One, given by the following initial values and recurrence.\n\n$$\nb(0)=0,\\qquad b(1)=1,\n$$",
+      "id": "binary-sequence-and-seeds",
+      "lean_fragment": "∀ b : ℕ → Fin 2,\n    b 0 = 0 →\n    b 1 = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "b(2k)=1-b\\bigl(2k-1-b(k)\\bigr),\\qquad\nb(2k+1)=b\\bigl(2k-b(k)\\bigr)\\qquad(k\\ge 1).",
+      "id": "even-recurrence",
+      "lean_fragment": "(∀ k : ℕ, 1 ≤ k →\n      (b (2 * k)).val = 1 - (b (2 * k - 1 - (b k).val)).val ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "b(2k+1)=b\\bigl(2k-b(k)\\bigr)\\qquad(k\\ge 1).",
+      "id": "odd-recurrence",
+      "lean_fragment": "(∀ k : ℕ, 1 ≤ k →\n      (b (2 * k)).val = 1 - (b (2 * k - 1 - (b k).val)).val ∧\n      b (2 * k + 1) = b (2 * k - (b k).val))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each integer $n\\ge 0$, let $p_b(n)$ count the distinct contiguous blocks of length $n$ occurring anywhere in $b$.\n\n$$\np_b(n)=\\#\\bigl\\{(b(i+j))_{0\\le j<n}\\mid i\\in\\mathbb{Z}_{\\ge 0}\\bigr\\}.\n$$",
+      "id": "contiguous-factor-count",
+      "lean_fragment": "(Nat.card {w : Fin n → Fin 2 //\n            ∃ i : ℕ, ∀ j : Fin n, w j = b (i + j.val)} : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that the factor complexity of the binary sequence $b$ specified below satisfies $p_b(n)=\\Omega(n^2)$. More explicitly, prove the following inequality with a positive real constant and a common threshold.\n\n$$\n\\exists c>0\\ \\exists N\\in\\mathbb{Z}_{\\ge 0}\\ \n\\forall n\\in\\mathbb{Z}_{\\ge 0},\\qquad n\\ge N\\ \\Longrightarrow\\ p_b(n)\\ge c n^2.\n$$",
+      "id": "eventual-quadratic-lower-bound",
+      "lean_fragment": "∃ c : ℝ, 0 < c ∧\n      ∃ N : ℕ, ∀ n : ℕ, N ≤ n →\n        c * (n : ℝ) ^ 2 ≤\n          (Nat.card {w : Fin n → Fin 2 //\n            ∃ i : ℕ, ∀ j : Fin n, w j = b (i + j.val)} : ℝ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d299d6c2e251ef950470b48d42213a5f5edeeca1",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement counts all distinct contiguous factors of the specified infinite binary word and asks for a single positive real constant that gives a quadratic lower bound at all sufficiently large lengths.",
+      "credit": "Yubo Ding defined the recurrence in Remark One, reported measurements on a finite prefix, and posed the quadratic lower-bound problem as the first question of Section Thirteen.",
+      "motivation": "The minimal binary recurrence with same-level feedback gives a test of how quickly the number of distinct factors can grow. A quadratic lower bound would rule out automaticity in every integer base of at least two.",
+      "statement": "Prove that the factor complexity of the binary sequence $b$ specified below satisfies $p_b(n)=\\Omega(n^2)$. More explicitly, prove the following inequality with a positive real constant and a common threshold.\n\n$$\n\\exists c>0\\ \\exists N\\in\\mathbb{Z}_{\\ge 0}\\ \n\\forall n\\in\\mathbb{Z}_{\\ge 0},\\qquad n\\ge N\\ \\Longrightarrow\\ p_b(n)\\ge c n^2.\n$$\n\nThis lower bound implies that the sequence is nonautomatic in every integer base at least two.",
+      "title": "Quadratic factor complexity lower bound for Ding’s purely nested binary sequence"
+    },
+    "zh": {
+      "contribution": "形式命题计数指定无限二元词中所有互不相同的连续因子，并要求用同一个正实数常数给出对所有充分大长度成立的二次下界。",
+      "credit": "Yubo Ding 在注记一中定义递推并报告有限前缀的计算结果，随后在第十三节第一问提出证明二次下界的开放问题。",
+      "motivation": "研究这个最简的同层反馈二元递推，可以了解不同因子的个数增长得有多快。二次下界将排除这个序列在任何至少为二的整数进制下的自动性。",
+      "statement": "证明下述二元序列 $b$ 的因子复杂度满足 $p_b(n)=\\Omega(n^2)$。具体而言，证明存在一个正实数常数和一个统一的长度阈值，使下列不等式成立。\n\n$$\n\\exists c>0\\ \\exists N\\in\\mathbb{Z}_{\\ge 0}\\ \n\\forall n\\in\\mathbb{Z}_{\\ge 0},\\qquad n\\ge N\\ \\Longrightarrow\\ p_b(n)\\ge c n^2.\n$$\n\n由该下界可知，对每个至少为二的整数进制，该序列都不是自动序列。",
+      "title": "Ding 的纯嵌套二元序列的因子复杂度二次下界"
+    }
+  },
+  "repository": "lean4human/L4H-20261213-082358-A522-DingPurelyNestedBinaryQuadraticFactorComplexity",
+  "review_scope": {
+    "boundary_cases": "The recurrence starts at argument one. Its even branch may look up index zero and its odd branch can use the immediately preceding even index. The zero-length factor is the empty word, and the eventual threshold may be increased to exclude length zero.",
+    "correspondence": {
+      "conclusion": "One positive real coefficient and one natural threshold work for every length at least that threshold, with the coefficient times the squared length bounded above by the factor count.",
+      "correspondence": "The two recurrences and starting bits specify a unique word. Counting the attained words by subtype cardinality gives the same function that appears in the source lower bound.",
+      "definitions": "Remark One fixes the binary word. Definition Two counts its distinct contiguous factors. The Lean target represents each length by a finite index type and each factor by a binary word realized at a nonnegative start.",
+      "hypotheses": "The target requires the seeds zero and one, the complemented even rule, and the odd copying rule, with both rules quantified over every positive argument.",
+      "reviewer": "site-review-wq3HoFBUGSuoFKfQDzG5tChLNHjvRjxwQTFqkqRlLgc",
+      "scope": "The proof obligation is Question One’s quantitative lower bound. Nonautomaticity in every integer base of at least two is its stated consequence by the linear factor-complexity bound for automatic words.",
+      "source_statement": "Yubo Ding’s first question in Section Thirteen asks for an eventual quadratic lower bound on the factor complexity of the minimal same-level purely nested sequence of Remark One."
+    },
+    "dependencies": "The formal target imports Mathlib for natural and real arithmetic, finite indices and cardinality. Remark One and Definition Two supply the source definitions, and the automatic-word complexity bound explains the consequence mentioned in the paper.",
+    "domains": "Sequence indices, factor lengths and factor starts are nonnegative integers. The symbols are the two binary digits. The positive coefficient and the comparison with the cast factor count lie in the real numbers.",
+    "nonvacuity": "For each position beyond the seeds, the argument bit and the possible lookup positions have all been determined earlier. Recursion on positions establishes existence and induction yields uniqueness.",
+    "preparer": "site-publication-d299d6c2e251ef950470b48d42213a5f5edeeca1",
+    "reviewer": "site-review-wq3HoFBUGSuoFKfQDzG5tChLNHjvRjxwQTFqkqRlLgc",
+    "source_sha256": "be4771ef5cea2df1f7912740407305bf2a3e8b56af5dace36c350a1661f3013e",
+    "target_digest": "7df94df720159ca1a240405106ceec9cb30fd5583f8dc53dbc691b890cf15f16"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Yubo Ding"
+    ],
+    "locator": "Section Thirteen, Question One, page forty-one. The recurrence is in Remark One on page thirteen.",
+    "path": "README.md",
+    "prior_credit": "Yubo Ding introduced the recurrence, reported factor counts for a finite prefix, and posed the quadratic lower bound as an open problem.",
+    "revision": "d299d6c2e251ef950470b48d42213a5f5edeeca1",
+    "sha256": "be4771ef5cea2df1f7912740407305bf2a3e8b56af5dace36c350a1661f3013e"
+  },
+  "source_digest": "be4771ef5cea2df1f7912740407305bf2a3e8b56af5dace36c350a1661f3013e",
+  "sources": {
+    "README.md": {
+      "sha256": "be4771ef5cea2df1f7912740407305bf2a3e8b56af5dace36c350a1661f3013e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ b : ℕ → Fin 2,\n    b 0 = 0 →\n    b 1 = 1 →\n    (∀ k : ℕ, 1 ≤ k →\n      (b (2 * k)).val = 1 - (b (2 * k - 1 - (b k).val)).val ∧\n      b (2 * k + 1) = b (2 * k - (b k).val)) →\n    ∃ c : ℝ, 0 < c ∧\n      ∃ N : ℕ, ∀ n : ℕ, N ≤ n →\n        c * (n : ℝ) ^ 2 ≤\n          (Nat.card {w : Fin n → Fin 2 //\n            ∃ i : ℕ, ∀ j : Fin n, w j = b (i + j.val)} : ℝ)\n",
+    "state": "preparing",
+    "target_digest": "7df94df720159ca1a240405106ceec9cb30fd5583f8dc53dbc691b890cf15f16"
+  },
+  "target_id": "proposition"
+}
